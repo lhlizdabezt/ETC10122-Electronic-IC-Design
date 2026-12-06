@@ -101,12 +101,12 @@ history with large binary revisions:
 - worked 2020 examination solution;
 - source snapshots for reproducibility where redistribution is permitted.
 
-Start with the [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest).
+The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) contains the submitted documents. The [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) provides the current code archive and its SHA-256 manifest.
 
 ## Practical questions
 
 **Where are the report, presentation, exercises, and worked examination?**
-They are versioned [release assets](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest), so the reviewable source repository stays small.
+The [coursework index](coursework/README.md#download-the-assessed-documents) links directly to the released PDFs, slides, and speaker script.
 
 **Why are some course files absent?** Lecturer materials, examination scans,
 licensed EDA data, and other students' work are intentionally excluded. See
