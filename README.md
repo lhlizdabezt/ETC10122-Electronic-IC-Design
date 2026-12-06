@@ -36,11 +36,11 @@ contract and monitored by the testbench.
 
 ## Run the public RTL check
 
-The portable verification does not require the licensed campus PDK or EDA
-tools. From `projects/dual-port-ram`, run the self-checking testbench with
-Icarus Verilog:
+Install Icarus Verilog and run these commands from the repository root.
 
 ```bash
+cd projects/dual-port-ram
+mkdir -p build
 iverilog -g2012 -Wall -o build/ram_2port_tb rtl/ram_2port.v tb/ram_2port_tb.v
 vvp build/ram_2port_tb
 ```

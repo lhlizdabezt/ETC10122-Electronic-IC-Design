@@ -31,10 +31,11 @@ On EDA Playground, select Verilog and Icarus Verilog, place
 `tb/ram_2port_tb.v` in the testbench pane, place `rtl/ram_2port.v` in the design
 pane, and run. A correct execution ends with 12 checks and zero errors.
 
-On a machine with Icarus Verilog:
+With Icarus Verilog installed, run these commands from this directory.
 
 ```bash
-iverilog -g2012 -o build/ram_2port_tb \
+mkdir -p build
+iverilog -g2012 -Wall -o build/ram_2port_tb \
   rtl/ram_2port.v tb/ram_2port_tb.v
 vvp build/ram_2port_tb
 ```
