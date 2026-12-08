@@ -90,6 +90,12 @@ flowchart LR
     F --> G[Scoped physical checks]
 ```
 
+## Semiconductor device and CMOS timing analysis
+
+The [English coursework edition](coursework/semiconductor-device-analysis) covers 11 analyses of silicon junctions, MOSFET characteristics, CMOS inverter and gate transfer curves, and setup and hold timing. It includes the [four-page PDF](coursework/semiconductor-device-analysis/Semiconductor_Device_and_CMOS_Timing_Analysis.pdf), editable Typst, 10 original LTspice plot views, and a numerical check script.
+
+![LTspice voltage transfer curve of a resized 3.3 V CMOS inverter, centered near 1.65 V](coursework/semiconductor-device-analysis/figures/inverter-balanced.png)
+
 ## Released coursework
 
 Versioned releases contain the assessed documents without burdening Git
@@ -101,7 +107,7 @@ history with large binary revisions:
 - worked 2020 examination solution;
 - source snapshots for reproducibility where redistribution is permitted.
 
-The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) contains the submitted documents. The [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) provides the current code archive and its SHA-256 manifest.
+The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) contains the submitted documents. The [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) provides the current code archive, the English semiconductor device report, and their SHA-256 manifest.
 
 ## Practical questions
 

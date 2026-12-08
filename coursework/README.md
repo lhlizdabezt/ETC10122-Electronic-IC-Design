@@ -6,7 +6,7 @@ keeps the repository reviewable while preserving stable citations and hashes.
 | Portfolio component | Public form | Purpose |
 |---|---|---|
 | Dual-port RAM project | PDF report, PPTX, DOCX | Design rationale, verified implementation evidence, and 10-minute defense material |
-| ETC10122 exercises | PDF | Worked circuit-design and digital-flow exercises |
+| Semiconductor device and CMOS timing analysis | [English PDF and editable source](semiconductor-device-analysis) | Eleven analyses, selected original LTspice captures, and recalculated numerical results |
 | 2020 examination | PDF | Fully developed solution and compact review material |
 | Reproducibility source | ZIP archives | Permitted Typst source, assets, RTL, and scripts |
 
@@ -23,4 +23,4 @@ without claiming ownership of the course material.
 | Course exercise portfolio | [PDF](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/download/v1.0.0/ETC10122-Exercise-Portfolio-v1.0.0.pdf) |
 | Worked 2020 examination and review guide | [Solution PDF](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/download/v1.0.0/ETC10122-Worked-2020-Exam-v1.0.0.pdf), [Review PDF](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/download/v1.0.0/ETC10122-2020-Exam-Quick-Review-v1.0.0.pdf) |
 
-The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) has the artifact checksums. Use the [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) for the current code archive and its separate manifest.
+The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) has the artifact checksums. Use the [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) for the English semiconductor device report, current source archive, and checksum manifest.
