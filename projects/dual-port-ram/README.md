@@ -19,7 +19,7 @@ ETC10122 digital IC flow.
 
 ```text
 rtl/          Synthesizable Verilog
-tb/           Self-checking 12-check testbench
+tb/           Directed testbench and supplemental address/control sweep
 constraints/  Baseline SDC
 scripts/      Design Compiler template
 synopsys/     VCS, DC, Formality, ICC2, and scoped ICV guidance

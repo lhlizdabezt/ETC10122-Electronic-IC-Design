@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If this coursework repository supports your study, cite the repository and its contributors."
 title: "ETC10122 Electronic Integrated Circuit Design"
 type: software
-version: 1.0.2
-date-released: 2026-08-29
+version: "1.0.6"
+date-released: "2026-12-15"
 authors:
   - family-names: "Lương"
     given-names: "Hải Long"
@@ -15,5 +15,5 @@ authors:
   - family-names: "Lê Trần"
     given-names: "Khánh An"
 repository-code: "https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design"
-url: "https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design"
+url: "https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.6"
 license: MIT

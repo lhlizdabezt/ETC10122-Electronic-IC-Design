@@ -14,21 +14,9 @@
 
 # ETC10122 — Electronic Integrated Circuit Design
 
-An evidence-backed course portfolio covering dual-port memory design, RTL
-verification, synthesis, formal equivalence, physical implementation, worked
-exercises, and a fully developed solution to the 2020 examination.
+Luong Hai Long and [three teammates](NOTICE.md) implemented a 16-word, 8-bit dual-port RAM in Verilog. Both ports share a rising-edge clock. A read returns the previous word if either port writes that address on the same edge. Disabling a read holds its output. Reset clears the output registers while preserving the array.
 
-**Student:** Lương Hải Long — 22207056
-**Program:** Electronics and Telecommunications
-**Institution:** University of Science, Vietnam National University Ho Chi Minh City
-
-## Engineering focus
-
-The principal design is a parameterized true dual-port synchronous RAM. The
-released configuration stores 16 words of 8 bits, uses one shared rising-edge
-clock, registers both read outputs, and applies `READ_FIRST` behavior. A
-same-address simultaneous dual write is explicitly prohibited by the interface
-contract and monitored by the testbench.
+The project covers RTL simulation, synthesis, equivalence checking and physical implementation. The [semiconductor exercises](#semiconductor-device-and-cmos-timing-analysis) use LTspice to examine MOSFETs and CMOS timing.
 
 <div align="center">
   <img src="assets/course-motion.svg" alt="Dual-port RAM verification sequence" width="100%">
@@ -49,7 +37,20 @@ The expected final line is `RESULT: PASS - 12 checks passed.` The full
 tool-flow guide, including the campus-only configuration boundary, is in
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
-## Verified evidence
+### Supplemental RTL simulation
+
+Run these commands from the same project directory as the first test.
+
+```bash
+iverilog -g2012 -Wall -s ram_sweep -o build/ram_sweep rtl/ram_2port.v tb/ram_sweep.sv
+vvp build/ram_sweep
+```
+
+The [SystemVerilog sweep](projects/dual-port-ram/tb/ram_sweep.sv) covers 256 address pairs and 16 combinations of read and write enables per pair. Of the 4,096 cases, 64 would write to the same word from both ports. The interface forbids these collisions. The test compares both outputs with a reference memory in each of the **4,032 legal cases**, pulses reset between clock edges, and reads back all 16 words through both ports.
+
+The sweep uses one deterministic sequence of data values. It supplements the 12 directed course checks and does not cover all memory states.
+
+## Course results
 
 | Stage | Recorded result | Interpretation |
 |---|---:|---|
@@ -59,13 +60,11 @@ tool-flow guide, including the campus-only configuration boundary, is in
 | Post-route timing | +174.712677 ns setup; +0.053265 ns hold | Positive reported slack under the documented course setup |
 | Post-PnR Formality | 160 passing, 0 failing | Logical equivalence maintained across the physical implementation boundary |
 
-These figures describe one recorded laboratory run. They are not a foundry
-signoff statement. The full ICV deck still reported 84 M1/VIA1 violations, and
-extracted LVS was not available. See [Evidence boundaries](docs/EVIDENCE.md).
+The recorded course run left 84 M1/VIA1 violations in the full ICV check. Layout versus schematic (LVS) verification with an extracted netlist remains open. See [Evidence boundaries](docs/EVIDENCE.md).
 
 <div align="center">
   <img src="assets/dual-port-ram-layout.png" alt="Recorded ICC2 layout view for the dual-port RAM implementation" width="88%">
-  <p><em>Recorded ICC2 layout view used as implementation evidence; it is not a full-deck DRC or extracted-LVS certificate.</em></p>
+  <p><em>IC Compiler II layout of the RAM implementation. The full design rule check still reported 84 violations.</em></p>
 </div>
 
 ## Repository map
@@ -98,14 +97,11 @@ The [English coursework edition](coursework/semiconductor-device-analysis) cover
 
 ## Released coursework
 
-Versioned releases contain the assessed documents without burdening Git
-history with large binary revisions:
-
-- 69-page dual-port RAM project report;
-- 10-minute English presentation and speaker script;
-- complete ETC10122 exercise portfolio;
-- worked 2020 examination solution;
-- source snapshots for reproducibility where redistribution is permitted.
+- 69-page dual-port RAM project report
+- 10-minute English presentation and speaker script
+- complete ETC10122 exercise portfolio
+- worked 2020 examination solution
+- source snapshots for reproducibility where redistribution is permitted
 
 The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) contains the submitted documents. The [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) provides the current code archive, the English semiconductor device report, and their SHA-256 manifest.
 

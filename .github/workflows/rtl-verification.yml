@@ -33,3 +33,7 @@ jobs:
             rtl/ram_2port.v tb/ram_2port_tb.v
           vvp build/ram_2port_tb | tee build/rtl.log
           grep -F "RESULT: PASS - 12 checks passed." build/rtl.log
+      - name: Run the supplemental RTL sweep
+        run: |
+          iverilog -g2012 -Wall -s ram_sweep -o build/ram_sweep rtl/ram_2port.v tb/ram_sweep.sv
+          vvp build/ram_sweep

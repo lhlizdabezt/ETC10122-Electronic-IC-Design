@@ -12,6 +12,10 @@ same-address writes.
 Use EDA Playground or an installed Verilog simulator. The testbench is
 self-checking and expects 12 completed checks with zero errors.
 
+### Supplemental simulation
+
+The [additional RTL check](../README.md#supplemental-rtl-simulation) runs in Icarus Verilog and in GitHub Actions. It was added after the course assessment. Keep its results separate from the original directed simulations and the campus timing reports.
+
 ## 3. Configure the authorized campus environment
 
 Copy the technology template to a local, untracked configuration and supply
