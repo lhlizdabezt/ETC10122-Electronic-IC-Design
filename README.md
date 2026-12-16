@@ -16,10 +16,10 @@
 
 Luong Hai Long and [three teammates](NOTICE.md) implemented a 16-word, 8-bit dual-port RAM in Verilog. Both ports share a rising-edge clock. A read returns the previous word if either port writes that address on the same edge. Disabling a read holds its output. Reset clears the output registers while preserving the array.
 
-The project covers RTL simulation, synthesis, equivalence checking and physical implementation. The [semiconductor exercises](#semiconductor-device-and-cmos-timing-analysis) use LTspice to examine MOSFETs and CMOS timing.
+The team simulated the RTL, synthesized the design, checked logical equivalence, and routed the layout. The [semiconductor exercises](#semiconductor-device-and-cmos-timing-analysis) use LTspice to examine MOSFETs and CMOS timing.
 
 <div align="center">
-  <img src="assets/course-motion.svg" alt="Dual-port RAM verification sequence" width="100%">
+  <img src="assets/course-motion.svg" alt="The RAM passed 12 directed checks and 4,032 valid RTL cases. Physical verification found 84 design rule violations." width="100%">
 </div>
 
 ## Run the public RTL check
@@ -103,7 +103,7 @@ The [English coursework edition](coursework/semiconductor-device-analysis) cover
 - worked 2020 examination solution
 - source snapshots for reproducibility where redistribution is permitted
 
-The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) contains the submitted documents. The [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) provides the current code archive, the English semiconductor device report, and their SHA-256 manifest.
+The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) contains the submitted documents. The [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) provides the current code archive, the simulation log, the English semiconductor device report, presentation notes in PDF and DOCX, and SHA-256 checksums.
 
 ## Practical questions
 
@@ -114,8 +114,7 @@ The [coursework index](coursework/README.md#download-the-assessed-documents) lin
 licensed EDA data, and other students' work are intentionally excluded. See
 the [publication boundary](docs/COURSE_MAP.md).
 
-**Is this a signoff-clean ASIC?** No. The repository records the successful
-course flow and its limitations, including full-deck DRC and LVS boundaries.
+**Did the layout pass physical verification?** No. Timing met the course constraints, but the full design rule check reported 84 violations. Extracted-netlist LVS remains open.
 
 ## Citation and contact
 

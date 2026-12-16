@@ -1,26 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-labelledby="title desc">
-  <title id="title">Dual-port RAM verification sequence</title>
-  <desc id="desc">Three evidence cards pulse in sequence without moving paths or overlapping text.</desc>
-  <rect width="1200" height="230" rx="16" fill="#08090a"/>
-  <g>
-    <rect x="45" y="42" width="340" height="146" rx="14" fill="#111215" stroke="#3a3c43"/>
-    <circle cx="78" cy="74" r="8" fill="#5e6ad2"><animate attributeName="opacity" values="1;0.35;0.35;1" dur="4.8s" repeatCount="indefinite"/></circle>
-    <text x="101" y="81" fill="#f5f5f6" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">RTL VERIFICATION</text>
-    <text x="78" y="122" fill="#c7c8cc" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">12 / 12 PASS</text>
-    <text x="78" y="156" fill="#85878e" font-family="Inter, Arial, sans-serif" font-size="15">Independent ports and READ_FIRST behavior</text>
-  </g>
-  <g>
-    <rect x="430" y="42" width="340" height="146" rx="14" fill="#111215" stroke="#3a3c43"/>
-    <circle cx="463" cy="74" r="8" fill="#5e6ad2"><animate attributeName="opacity" values="0.35;1;0.35;0.35" dur="4.8s" repeatCount="indefinite"/></circle>
-    <text x="486" y="81" fill="#f5f5f6" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">SYNTHESIS</text>
-    <text x="463" y="122" fill="#c7c8cc" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">596 CELLS</text>
-    <text x="463" y="156" fill="#85878e" font-family="Inter, Arial, sans-serif" font-size="15">160 formal compare points passing</text>
-  </g>
-  <g>
-    <rect x="815" y="42" width="340" height="146" rx="14" fill="#111215" stroke="#3a3c43"/>
-    <circle cx="848" cy="74" r="8" fill="#5e6ad2"><animate attributeName="opacity" values="0.35;0.35;1;0.35" dur="4.8s" repeatCount="indefinite"/></circle>
-    <text x="871" y="81" fill="#f5f5f6" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700">POST-ROUTE</text>
-    <text x="848" y="122" fill="#c7c8cc" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">TIMING MET</text>
-    <text x="848" y="156" fill="#85878e" font-family="Inter, Arial, sans-serif" font-size="15">Scoped evidence; no tapeout claim</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Read-before-write verification</title>
+  <desc id="desc">Directed tests and a separate RTL sweep passed. The physical design still has 84 rule violations.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #f6f7f4; }
+    .number { font-family: Consolas, monospace; font-weight: bold; }
+    .key { fill: #a1dfcc; font-weight: bold; }
+    .highlight { animation: pulse 4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .56; } }
+    @media (prefers-reduced-motion: reduce) { .highlight { animation: none; } }
+  </style>
+  <rect width="1100" height="300" rx="16" fill="#0e2436"/>
+  <text x="36" y="39" font-size="17" text-anchor="start" class="key">ETC10122   /   DUAL-PORT RAM</text>
+  <text x="35" y="83" font-size="33" text-anchor="start" font-weight="bold">Read-before-write verification</text>
+  <rect x="34" y="109" width="333" height="137" rx="10" fill="#18394b"/>
+  <circle cx="56" cy="137" r="5" fill="#efbb77" class="highlight" style="animation-delay:-0s"/>
+  <text x="73" y="144" font-size="20" text-anchor="start" class="key">RTL simulation</text>
+  <text x="54" y="187" font-size="28" text-anchor="start" class="number">12 of 12</text>
+  <text x="54" y="222" font-size="18" text-anchor="start">Directed checks passed</text>
+  <rect x="383" y="109" width="333" height="137" rx="10" fill="#18394b"/>
+  <circle cx="405" cy="137" r="5" fill="#efbb77" class="highlight" style="animation-delay:-1s"/>
+  <text x="422" y="144" font-size="20" text-anchor="start" class="key">RTL sweep</text>
+  <text x="403" y="187" font-size="28" text-anchor="start" class="number">4,032 of 4,032</text>
+  <text x="403" y="222" font-size="18" text-anchor="start">Legal control and address cases</text>
+  <rect x="732" y="109" width="333" height="137" rx="10" fill="#18394b"/>
+  <circle cx="754" cy="137" r="5" fill="#efbb77" class="highlight" style="animation-delay:-2s"/>
+  <text x="771" y="144" font-size="20" text-anchor="start" class="key">Physical design</text>
+  <text x="752" y="187" font-size="28" text-anchor="start" class="number">84 violations</text>
+  <text x="752" y="222" font-size="18" text-anchor="start">M1 and VIA1 design rules</text>
+  <text x="36" y="283" font-size="19" text-anchor="start">The reference model excludes simultaneous writes to the same address. Layout verification remains open.</text>
 </svg>
