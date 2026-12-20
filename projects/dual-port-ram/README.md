@@ -11,7 +11,8 @@ ETC10122 digital IC flow.
   read data on each port.
 - Active-high asynchronous reset for the two output registers only; the memory
   array is intentionally not reset.
-- Same-cycle read and write to one address uses `READ_FIRST` semantics.
+- Reset blocks writes at each rising edge while it remains high. The array retains the stored words.
+- Reading and writing one address on the same edge uses `READ_FIRST` semantics.
 - Simultaneous writes to the same address are illegal stimulus.
 - Read outputs retain their previous values while their read enables are low.
 
@@ -19,7 +20,7 @@ ETC10122 digital IC flow.
 
 ```text
 rtl/          Synthesizable Verilog
-tb/           Directed testbench and supplemental address/control sweep
+tb/           Directed, address/control, and reset testbenches
 constraints/  Baseline SDC
 scripts/      Design Compiler template
 synopsys/     VCS, DC, Formality, ICC2, and scoped ICV guidance
@@ -39,6 +40,8 @@ iverilog -g2012 -Wall -o build/ram_2port_tb \
   rtl/ram_2port.v tb/ram_2port_tb.v
 vvp build/ram_2port_tb
 ```
+
+The [additional RTL tests](../../docs/REPRODUCIBILITY.md#supplemental-simulation) check 4,032 legal address and control combinations and 16 reset trials. The original directed testbench remains unchanged.
 
 ## ASIC handoff
 

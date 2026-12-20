@@ -33,9 +33,7 @@ iverilog -g2012 -Wall -o build/ram_2port_tb rtl/ram_2port.v tb/ram_2port_tb.v
 vvp build/ram_2port_tb
 ```
 
-The expected final line is `RESULT: PASS - 12 checks passed.` The full
-tool-flow guide, including the campus-only configuration boundary, is in
-[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+The expected result is `RESULT: PASS - 12 checks passed.` The [reproduction guide](docs/REPRODUCIBILITY.md) explains which steps require the campus tools.
 
 ### Supplemental RTL simulation
 
@@ -50,17 +48,25 @@ The [SystemVerilog sweep](projects/dual-port-ram/tb/ram_sweep.sv) covers 256 add
 
 The sweep uses one deterministic sequence of data values. It supplements the 12 directed course checks and does not cover all memory states.
 
+### What happens to a pending write during reset?
+
+The reset signal clears the two read outputs and blocks writes. The [SystemVerilog test](projects/dual-port-ram/tb/ram_reset.sv) first writes `A0` and `50` to addresses `0` and `F`. Both ports then try to overwrite those words while reset is high. After reset, the original values return on the next enabled read.
+
+[![Sampled outputs in the first trial. Both ports clear before the next rising edge and return A0 and 50 on readback.](assets/ram-reset.png)](docs/ram-reset.pdf)
+
+The test passed all 16 trials in RTL simulation. Each address appeared once on port A and once on port B during the attempted writes. [Reproduce the trace](docs/REPRODUCIBILITY.md#reset-across-a-rising-edge) or read the [one-page timing note](docs/ram-reset.pdf).
+
 ## Course results
 
 | Stage | Recorded result | Interpretation |
 |---|---:|---|
 | RTL simulation | 12/12 directed checks, 0 errors | Includes independent reads and cross-port `READ_FIRST` cases |
-| Synthesis | 596 cells; 2,134.809647 cell-area units | Register-file implementation with no memory macro |
+| Synthesis | 596 cells, 2,134.81 cell-area units | Register-file implementation with no memory macro |
 | Post-synthesis Formality | 160 passing, 0 failing | RTL and mapped implementation matched for the compared points |
-| Post-route timing | +174.712677 ns setup; +0.053265 ns hold | Positive reported slack under the documented course setup |
+| Post-route timing | +174.712677 ns setup, +0.053265 ns hold | Positive reported slack under the documented course setup |
 | Post-PnR Formality | 160 passing, 0 failing | Logical equivalence maintained across the physical implementation boundary |
 
-The recorded course run left 84 M1/VIA1 violations in the full ICV check. Layout versus schematic (LVS) verification with an extracted netlist remains open. See [Evidence boundaries](docs/EVIDENCE.md).
+The recorded course run left 84 M1/VIA1 violations in the full IC Validator design rule check. Layout versus schematic (LVS) verification with an extracted netlist remains open. See [Evidence boundaries](docs/EVIDENCE.md).
 
 <div align="center">
   <img src="assets/dual-port-ram-layout.png" alt="Recorded ICC2 layout view for the dual-port RAM implementation" width="88%">
@@ -103,7 +109,7 @@ The [English coursework edition](coursework/semiconductor-device-analysis) cover
 - worked 2020 examination solution
 - source snapshots for reproducibility where redistribution is permitted
 
-The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) contains the submitted documents. The [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) provides the current code archive, the simulation log, the English semiconductor device report, presentation notes in PDF and DOCX, and SHA-256 checksums.
+The [coursework release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/tag/v1.0.0) contains the submitted documents. The [latest release](https://github.com/lhlizdabezt/ETC10122-Electronic-IC-Design/releases/latest) provides the current code archive, the simulation log, reset trace and timing note, the English semiconductor device report, presentation notes in PDF and DOCX, and SHA-256 checksums.
 
 ## Practical questions
 
@@ -126,5 +132,4 @@ Project questions may be sent to
 ## License
 
 Student-authored source code is available under the [MIT License](LICENSE).
-Course handouts, software, PDKs, and third-party materials are excluded; see
-[`NOTICE.md`](NOTICE.md).
+The [distribution notice](NOTICE.md) lists exclusions for course handouts, software, process design kits, and other third-party materials.

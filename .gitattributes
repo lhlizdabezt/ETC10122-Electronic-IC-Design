@@ -1,7 +1,12 @@
 * text=auto
+.gitattributes text eol=lf
+*.yml text eol=lf
 *.sh text eol=lf
 *.tcl text eol=lf
 *.v text eol=lf
+*.sv text eol=lf
+*.csv text eol=lf
+*.typ text eol=lf
 *.sdc text eol=lf
 *.md text eol=lf
 *.cff text eol=lf

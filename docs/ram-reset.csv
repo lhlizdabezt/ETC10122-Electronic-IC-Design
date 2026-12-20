@@ -1,0 +1,7 @@
+time_ns,phase,reset,addr_a,addr_b,we_both,re_both,data_a,data_b,out_a,out_b
+26,Read,0,0,f,0,1,00,00,a0,50
+32,Assert,1,0,f,1,1,5f,af,00,00
+36,Write blocked,1,0,f,1,1,5f,af,00,00
+46,Hold,0,0,f,0,0,00,00,00,00
+56,Read back,0,0,f,0,1,00,00,a0,50
+66,Swap ports,0,f,0,0,1,00,00,50,a0

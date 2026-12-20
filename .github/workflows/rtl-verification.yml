@@ -5,11 +5,13 @@ on:
     paths:
       - "projects/dual-port-ram/rtl/**"
       - "projects/dual-port-ram/tb/**"
+      - "docs/ram-reset.csv"
       - ".github/workflows/rtl-verification.yml"
   pull_request:
     paths:
       - "projects/dual-port-ram/rtl/**"
       - "projects/dual-port-ram/tb/**"
+      - "docs/ram-reset.csv"
       - ".github/workflows/rtl-verification.yml"
   workflow_dispatch:
 
@@ -37,3 +39,8 @@ jobs:
         run: |
           iverilog -g2012 -Wall -s ram_sweep -o build/ram_sweep rtl/ram_2port.v tb/ram_sweep.sv
           vvp build/ram_sweep
+      - name: Check output reset and memory retention
+        run: |
+          iverilog -g2012 -Wall -s ram_reset -o build/ram_reset rtl/ram_2port.v tb/ram_reset.sv
+          vvp build/ram_reset
+          diff -u ../../docs/ram-reset.csv build/ram-reset.csv
